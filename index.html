@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>תכנית אימונים – סדר מעודכן</title>
+  <style>
+:root{--bg:#f7f8fb;--card:#fff;--fg:#111;--muted:#6b7280;--accent:#3756ff;--pill:#eef1f7;--shadow:0 10px 24px rgba(0,0,0,.07);--r:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+header{position:sticky;top:0;background:var(--card);box-shadow:var(--shadow);z-index:10}
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+h1{margin:6px 0 4px;font-size:24px}
+.badge{padding:4px 10px;border-radius:999px;background:var(--pill);color:var(--accent);font-weight:700;font-size:12px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.tab-btn{padding:10px 12px;border:1px solid #dbe3ef;background:#f6f7f9;border-radius:10px;cursor:pointer}
+.tab-btn.active{background:#eaf0ff;border-color:#c8d6ff;color:#1f3cff;font-weight:700}
+.section{margin:16px 0 24px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid #e8ecf5}
+.card-head{padding:12px 14px;font-weight:800;border-bottom:1px solid #e8ecf5;display:flex;justify-content:space-between;align-items:center}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;padding:12px 14px}
+.item{display:grid;grid-template-columns: 1fr repeat(4,110px) 1fr;gap:10px;align-items:end;width:100%}
+@media (max-width:820px){.item{grid-template-columns:1fr 1fr 1fr} .hide-sm{display:none}}
+label{font-size:12px;color:var(--muted)}
+input,select{padding:10px 12px;border:1px solid #e2e8f0;background:#fff;border-radius:10px;font-size:15px;width:100%}
+.kpi{display:flex;gap:8px;flex-wrap:wrap}
+.kpi span{padding:6px 10px;border-radius:999px;background:var(--pill);font-size:12px}
+a.video{font-size:13px;color:#1f3cff;text-decoration:none}
+footer{padding:24px 0 60px;text-align:center;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="badge">תכנית • Push / Pull / Legs / Full Body</span>
+    <h1>תכנית אימון – סדר תרגילים מעודכן</h1>
+    <div class="tabs" id="tabs"></div>
+  </div>
+</header>
+<main class="wrap" id="content"></main>
+<footer>© 2025 • סדר מותאם: ראשון Push • שני Pull • שלישי Legs • חמישי/שישי Full Body</footer>
+<script>
+const workouts = {"Push (חזה/כתפיים/טרייספס)": [{"he": "Incline Bench Press", "en": "Incline Bench Press", "sets": 3, "reps": 12, "video": "https://www.youtube.com/results?search_query=incline+bench+press+proper+form"}, {"he": "פרפר בכבלים (חזה)", "en": "Cable Fly (chest)", "sets": 4, "reps": 15, "video": "https://www.youtube.com/results?search_query=cable+fly+proper+form"}, {"he": "לחיצת חזה במכונה", "en": "Chest Press (machine)", "sets": 3, "reps": 12, "video": "https://www.youtube.com/results?search_query=machine+chest+press+form"}, {"he": "פרפר במכונה", "en": "Pec Deck (machine fly)", "sets": 3, "reps": 12, "video": "https://www.youtube.com/results?search_query=pec+deck+form"}, {"he": "הרחקות כתפיים לצדדים", "en": "Lateral Raises", "sets": 3, "reps": 10, "video": "https://www.youtube.com/results?search_query=lateral+raise+form"}, {"he": "לחיצת כתפיים", "en": "Shoulder Press (DB/Machine)", "sets": 3, "reps": 10, "video": "https://www.youtube.com/results?search_query=shoulder+press+form"}, {"he": "כפיפות כתפיים קדימה", "en": "Front Raises", "sets": 3, "reps": 12, "video": "https://www.youtube.com/results?search_query=front+raise+form"}, {"he": "פשיטת מרפקים בפולי עליון", "en": "Triceps Pushdown (Cable)", "sets": 3, "reps": 15, "video": "https://www.youtube.com/results?search_query=triceps+pushdown+form"}, {"he": "מקבילים (Dips)", "en": "Dips", "sets": 3, "reps": 10, "video": "https://www.youtube.com/results?search_query=dips+proper+form"}, {"he": "לחיצה צרפתית", "en": "Skull Crushers (French Press)", "sets": 3, "reps": 12, "video": "https://www.youtube.com/results?search_query=skull+crushers+form"}], "Pull (גב/אחורית/בייספס)": [{"he": "פולי עליון", "en": "Lat Pulldown", "sets": 3, "reps": 12, "video": "https://www.youtube.com/results?search_query=lat+pulldown+form"}, {"he": "חתירה", "en": "Seated Row", "sets": 3, "reps": 12, "video": "https://www.youtube.com/results?search_query=seated+row+form"}, {"he": "Pull Over", "en": "Cable Pullover", "sets": 3, "reps": 10, "video": "https://www.youtube.com/results?search_query=cable+pullover+form"}, {"he": "Bent Over Row", "en": "Barbell Row (Bent Over)", "sets": 3, "reps": 10, "video": "https://www.youtube.com/results?search_query=bent+over+row+form"}, {"he": "כתף אחורית במכונה", "en": "Rear Delt Machine", "sets": 4, "reps": 12, "video": "https://www.youtube.com/results?search_query=rear+delt+machine+form"}, {"he": "כפיפת מרפקים מוט W", "en": "EZ-Bar Curl", "sets": 3, "reps": 10, "video": "https://www.youtube.com/results?search_query=ez+bar+curl+form"}, {"he": "Preacher Curls", "en": "Preacher Curl", "sets": 3, "reps": 12, "video": "https://www.youtube.com/results?search_query=preacher+curl+form"}, {"he": "פטישים", "en": "Hammer Curl", "sets": 3, "reps": 15, "video": "https://www.youtube.com/results?search_query=hammer+curl+form"}], "Legs (רגליים)": [{"he": "סקוואט", "en": "Back Squat", "sets": 3, "reps": 10, "video": "https://www.youtube.com/results?search_query=back+squat+form"}, {"he": "לחיצת רגליים במכונה", "en": "Leg Press (machine)", "sets": 3, "reps": 12, "video": "https://www.youtube.com/results?search_query=leg+press+form"}, {"he": "פשיטת רגליים במכונה", "en": "Leg Extension (machine)", "sets": 3, "reps": 12, "video": "https://www.youtube.com/results?search_query=leg+extension+form"}, {"he": "Leg Curls", "en": "Leg Curl (machine)", "sets": 4, "reps": 15, "video": "https://www.youtube.com/results?search_query=lying+leg+curl+form"}, {"he": "דדליפט רומני", "en": "Romanian Deadlift", "sets": 3, "reps": 12, "video": "https://www.youtube.com/results?search_query=romanian+deadlift+form"}, {"he": "לאנצים", "en": "Lunges", "sets": 2, "reps": 15, "video": "https://www.youtube.com/results?search_query=lunge+proper+form"}, {"he": "הרמות תאומים (בישיבה)", "en": "Seated Calf Raise", "sets": 3, "reps": 20, "video": "https://www.youtube.com/results?search_query=seated+calf+raise+form"}], "Full Body (כל הגוף)": [{"he": "Incline Bench Press", "en": "Incline Bench Press", "sets": 3, "reps": 12, "video": "https://www.youtube.com/results?search_query=incline+bench+press+proper+form"}, {"he": "Shoulder Press", "en": "Shoulder Press", "sets": 3, "reps": 10, "video": "https://www.youtube.com/results?search_query=shoulder+press+form"}, {"he": "Pull Ups / Lat Pulldown", "en": "Pull Ups / Lat Pulldown", "sets": 3, "reps": 10, "video": "https://www.youtube.com/results?search_query=pull+ups+lat+pulldown+form"}, {"he": "Barbell Row", "en": "Barbell Row", "sets": 3, "reps": 10, "video": "https://www.youtube.com/results?search_query=barbell+row+form"}, {"he": "סקוואט", "en": "Back Squat", "sets": 3, "reps": 8, "video": "https://www.youtube.com/results?search_query=back+squat+form"}, {"he": "דדליפט רומני", "en": "Romanian Deadlift", "sets": 3, "reps": 10, "video": "https://www.youtube.com/results?search_query=romanian+deadlift+form"}, {"he": "Calf Raises", "en": "Calf Raises", "sets": 3, "reps": 15, "video": "https://www.youtube.com/results?search_query=calf+raise+form"}, {"he": "בייספס Curl", "en": "Biceps Curl", "sets": 2, "reps": 12, "video": "https://www.youtube.com/results?search_query=biceps+curl+form"}, {"he": "Triceps Pushdown", "en": "Triceps Pushdown", "sets": 2, "reps": 12, "video": "https://www.youtube.com/results?search_query=triceps+pushdown+form"}, {"he": "Plank + Leg Raises", "en": "Plank + Leg Raises", "sets": 3, "reps": 30, "video": "https://www.youtube.com/results?search_query=plank+leg+raises+form"}]};
+
+function mkDay(name, items){
+  const card = document.createElement('div');
+  card.className='card section';
+  const head = document.createElement('div');
+  head.className='card-head';
+  head.innerHTML = `<div>${name}</div><div class="kpi"><span>מנוחות: 60–120 שנ׳ (סקוואט 3 דק׳)</span><span>סט חימום לפני כל תרגיל ×20</span><span>סט אחרון לכשל</span></div>`;
+  card.appendChild(head);
+
+  items.forEach((ex, idx)=>{
+    const row = document.createElement('div');
+    row.className='row';
+    row.innerHTML = `
+      <div class="item">
+        <div>
+          <label>תרגיל #${idx+1}</label>
+          <div style="font-weight:700">${ex.he} | ${ex.en}</div>
+          <a class="video" href="${ex.video}" target="_blank">🎥 סרטון הסבר</a>
+        </div>
+        <div>
+          <label>סטים</label>
+          <input type="number" min="1" value="${ex.sets}" />
+        </div>
+        <div>
+          <label>חזרות</label>
+          <input type="number" min="1" value="${ex.reps}" />
+        </div>
+        <div class="hide-sm">
+          <label>משקל (ק״ג)</label>
+          <input type="number" step="0.5" placeholder="עדכן/י משקל" />
+        </div>
+        <div class="hide-sm">
+          <label>RPE</label>
+          <input type="number" min="1" max="10" step="1" placeholder="1–10" />
+        </div>
+        <div>
+          <label>הערות</label>
+          <input type="text" placeholder="טכניקה/תזכורת" />
+        </div>
+      </div>
+    `;
+    card.appendChild(row);
+  });
+  return card;
+}
+
+const tabs = document.getElementById('tabs');
+const content = document.getElementById('content');
+const dayNames = Object.keys(workouts);
+
+dayNames.forEach((d,i)=>{
+  const b=document.createElement('button');
+  b.className='tab-btn' + (i===0?' active':'');
+  b.textContent=d;
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    render(d);
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+  tabs.appendChild(b);
+});
+
+function render(day){
+  content.innerHTML='';
+  const card = mkDay(day, workouts[day]);
+  content.appendChild(card);
+}
+render(dayNames[0]);
+</script>
+</body>
+</html>
